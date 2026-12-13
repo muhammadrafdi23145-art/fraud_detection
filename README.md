@@ -54,3 +54,4 @@ https://www.kaggle.com/code/aarthiramalingam/creditcard/input
     macro avg       0.80       0.90      0.84     56746
     weighted avg    1.00       1.00      1.00     56746
 
+contoh: Update model pipeline LightGBM_Tuned untuk proyek CHURN-01.
