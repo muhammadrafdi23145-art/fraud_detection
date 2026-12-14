@@ -1,57 +1,39 @@
-# Credit Card Fraud Detection
+# 👾 Autonomous Multi-Agent AI Project Manager & Pixel Command Center
 
-**Anomaly Detection | Imbalanced Classification | Financial AI**
+Sistem manajemen proyek AI/Data end-to-end yang menggabungkan **orkestrasi 5 agen otonom berbasis LangGraph**, **antarmuka komando Telegram**, **otomasi GitHub Webhook CI/CD**, **persistensi PostgreSQL**, dan **dasbor pemantauan real-time bergaya RPG 16-bit (Pixel Office)**.
 
-## Project Overview
-The goal of this project is to detect fraudulent credit card transactions. Fraud detection is a classic **imbalanced classification** problem, as fraudulent transactions are extremely rare compared to legitimate ones.
+## 🏗️ Arsitektur Sistem
 
-## Tech Stack
-* **Language:** Python
-* **Library:** Scikit-Learn, Imbalanced-Learn (SMOTE), Pandas, Seaborn.
-* **Algorithms:** Logistic Regression, Random Forest.
-
-## Key Challenges: Handling Data Imbalance
-Using raw data results in a biased model that ignores fraud cases. This project implements:
-1. **SMOTE:** To synthetically generate fraud samples for better training.
-2. **Standard Scaling:** To normalize transaction amounts and time features.
-3. **Precision-Recall Optimization:** Focusing on minimizing "False Negatives" (missed fraud).
-
-## Performance
-The **Random Forest** model with SMOTE provided the best balance between catching fraud (Recall) and maintaining accuracy.
-
-## Files
-- `fraud_detection.py`: Main training pipeline.
-- `requirements.txt`: Dependencies.
-- `fraud_detection_model.pkl`: Trained model for production.
-
-## Dataset
-https://www.kaggle.com/code/aarthiramalingam/creditcard/input
-
-## Result
-<img width="1790" height="490" alt="image" src="https://github.com/user-attachments/assets/e71a67cf-bc8e-47f4-aedb-7fc72afd41fb" />
-
-## Evaluation
---- Logistic Regression ---
-
-                  precision   recall    f1-score   support
-
-           0        1.00       0.99       1.00      56651
-           1        0.14       0.85       0.24       95
-
-    accuracy                              0.99      56746
-    macro avg       0.57       0.92       0.62      56746
-    weighted avg    1.00       0.99       0.99      56746
+[Telegram Bot / GitHub Webhook] ──► [FastAPI + Uvicorn Async Server]
+│
+▼
+[LangGraph Orchestrator]
+├── Requirement Agent (Breakdown Tiket DA/DS/AI_ENG)
+├── Tracker Agent (Evaluasi Metrik & Quality Gate)
+├── Handoff Agent (Transisi Fase & Tiket Estafet)
+└── Docs Agent (Model Card, Data Dictionary, GitHub Push)
+│
+┌───────────────────────┴───────────────────────┐
+▼                                               ▼
+[PostgreSQL + AsyncPostgresSaver]              [WebSocket /ws/office]
+(State, Projects, Tasks, Logs)               (Pixel Office Live Canvas)
 
 
---- Training Random Forest ---
+## ✨ Fitur Utama
+- **5-Agent Hierarchical Workflow:** Delegasi otomatis dari inisiasi spesifikasi, pelacakan eksperimen ML (`ROC-AUC`, `Recall`), validasi *Quality Gate*, hingga estafet fase `DEPLOYMENT`.
+- **Pixel Office Live Telemetry:** Visualisasi kanvas HTML5 16-bit dengan animasi status agen (`idle`/`working`), animasi paket estafet antar-meja, serta **Live Project Board** yang tersinkronisasi langsung dengan PostgreSQL.
+- **Bidirectional GitHub & Telegram Integration:** Perintah bahasa alami melalui Telegram, laporan *Daily Standup* terjadwal (APScheduler), serta reaksi otomatis terhadap peristiwa `push` dan `pull_request` GitHub.
+- **Persistent Memory & Checkpointing:** Riwayat percakapan dan status eksekusi graf disimpan secara transaksional menggunakan `AsyncPostgresSaver`.
 
-                 precision    recall  f1-score   support
+## 🛠️ Tech Stack
+- **Orchestration & LLM:** LangGraph, LangChain, Google Gemini 3.5 Flash-Lite
+- **Backend & Realtime:** FastAPI, Uvicorn, WebSockets, APScheduler
+- **Database:** PostgreSQL (`psycopg3`, SQLAlchemy, JSONB schema)
+- **Integrations:** `python-telegram-bot`, GitHub REST API & HMAC-SHA256 Webhooks
+- **Frontend:** Vanilla HTML5 Canvas (Pixel Art Engine) & CSS Grid
 
-           0        1.00       1.00      1.00     56651
-           1        0.60       0.81      0.69       95
-
-    accuracy                             1.00     56746
-    macro avg       0.80       0.90      0.84     56746
-    weighted avg    1.00       1.00      1.00     56746
-
-contoh: Update model pipeline LightGBM_Tuned untuk proyek CHURN-01.
+## 🚀 Cara Menjalankan
+1. Salin konfigurasi lingkungan ke `.env` (`DB_*`, `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, `GITHUB_TOKEN`, `WEBHOOK_PORT=8085`).
+2. Aktifkan *virtual environment* dan instal dependensi:
+   ```bash
+   pip install -r requirements.txt
